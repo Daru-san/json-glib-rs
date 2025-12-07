@@ -2,6 +2,12 @@
 name = "json-glib"
 version = "0.1.0"
 edition = "2024"
+authors = ["Daru-san"]
+categories = ["api-bindings"]
+homepage = "https://github.com/Daru-san/json-glib-rs"
+license = "MIT"
+repository = "https://github.com/Daru-san/json-glib-rs"
+description = "Rust bindings for the Glib Json library"
 
 [dependencies]
 gio = "0.21.5"
