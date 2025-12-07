@@ -5,11 +5,11 @@
 
 #![cfg(unix)]
 
-use json_sys::*;
-use std::mem::{align_of, size_of};
+use json_glib_sys::*;
 use std::env;
 use std::error::Error;
 use std::ffi::OsString;
+use std::mem::{align_of, size_of};
 use std::path::Path;
 use std::process::{Command, Stdio};
 use std::str;
@@ -67,8 +67,7 @@ fn pkg_config_cflags(packages: &[&str]) -> Result<Vec<String>, Box<dyn Error>> {
     if packages.is_empty() {
         return Ok(Vec::new());
     }
-    let pkg_config = env::var_os("PKG_CONFIG")
-        .unwrap_or_else(|| OsString::from("pkg-config"));
+    let pkg_config = env::var_os("PKG_CONFIG").unwrap_or_else(|| OsString::from("pkg-config"));
     let mut cmd = Command::new(pkg_config);
     cmd.arg("--cflags");
     cmd.args(packages);
@@ -81,7 +80,6 @@ fn pkg_config_cflags(packages: &[&str]) -> Result<Vec<String>, Box<dyn Error>> {
     let stdout = str::from_utf8(&out.stdout)?;
     Ok(shell_words::split(stdout.trim())?)
 }
-
 
 #[derive(Copy, Clone, Debug, Eq, PartialEq)]
 struct Layout {
@@ -164,8 +162,7 @@ fn cross_validate_layout_with_c() {
 
     let mut results = Results::default();
 
-    for ((rust_name, rust_layout), (c_name, c_layout)) in
-        RUST_LAYOUTS.iter().zip(c_layouts.iter())
+    for ((rust_name, rust_layout), (c_name, c_layout)) in RUST_LAYOUTS.iter().zip(c_layouts.iter())
     {
         if rust_name != c_name {
             results.record_failed();
@@ -175,9 +172,7 @@ fn cross_validate_layout_with_c() {
 
         if rust_layout != c_layout {
             results.record_failed();
-            eprintln!(
-                "Layout mismatch for {rust_name}\nRust: {rust_layout:?}\nC:    {c_layout:?}",
-            );
+            eprintln!("Layout mismatch for {rust_name}\nRust: {rust_layout:?}\nC:    {c_layout:?}",);
             continue;
         }
 
@@ -207,20 +202,104 @@ fn get_c_output(name: &str) -> Result<String, Box<dyn Error>> {
 }
 
 const RUST_LAYOUTS: &[(&str, Layout)] = &[
-    ("JsonBuilder", Layout {size: size_of::<JsonBuilder>(), alignment: align_of::<JsonBuilder>()}),
-    ("JsonBuilderClass", Layout {size: size_of::<JsonBuilderClass>(), alignment: align_of::<JsonBuilderClass>()}),
-    ("JsonGenerator", Layout {size: size_of::<JsonGenerator>(), alignment: align_of::<JsonGenerator>()}),
-    ("JsonGeneratorClass", Layout {size: size_of::<JsonGeneratorClass>(), alignment: align_of::<JsonGeneratorClass>()}),
-    ("JsonNodeType", Layout {size: size_of::<JsonNodeType>(), alignment: align_of::<JsonNodeType>()}),
-    ("JsonObjectIter", Layout {size: size_of::<JsonObjectIter>(), alignment: align_of::<JsonObjectIter>()}),
-    ("JsonParser", Layout {size: size_of::<JsonParser>(), alignment: align_of::<JsonParser>()}),
-    ("JsonParserClass", Layout {size: size_of::<JsonParserClass>(), alignment: align_of::<JsonParserClass>()}),
-    ("JsonParserError", Layout {size: size_of::<JsonParserError>(), alignment: align_of::<JsonParserError>()}),
-    ("JsonPathError", Layout {size: size_of::<JsonPathError>(), alignment: align_of::<JsonPathError>()}),
-    ("JsonReader", Layout {size: size_of::<JsonReader>(), alignment: align_of::<JsonReader>()}),
-    ("JsonReaderClass", Layout {size: size_of::<JsonReaderClass>(), alignment: align_of::<JsonReaderClass>()}),
-    ("JsonReaderError", Layout {size: size_of::<JsonReaderError>(), alignment: align_of::<JsonReaderError>()}),
-    ("JsonSerializableIface", Layout {size: size_of::<JsonSerializableIface>(), alignment: align_of::<JsonSerializableIface>()}),
+    (
+        "JsonBuilder",
+        Layout {
+            size: size_of::<JsonBuilder>(),
+            alignment: align_of::<JsonBuilder>(),
+        },
+    ),
+    (
+        "JsonBuilderClass",
+        Layout {
+            size: size_of::<JsonBuilderClass>(),
+            alignment: align_of::<JsonBuilderClass>(),
+        },
+    ),
+    (
+        "JsonGenerator",
+        Layout {
+            size: size_of::<JsonGenerator>(),
+            alignment: align_of::<JsonGenerator>(),
+        },
+    ),
+    (
+        "JsonGeneratorClass",
+        Layout {
+            size: size_of::<JsonGeneratorClass>(),
+            alignment: align_of::<JsonGeneratorClass>(),
+        },
+    ),
+    (
+        "JsonNodeType",
+        Layout {
+            size: size_of::<JsonNodeType>(),
+            alignment: align_of::<JsonNodeType>(),
+        },
+    ),
+    (
+        "JsonObjectIter",
+        Layout {
+            size: size_of::<JsonObjectIter>(),
+            alignment: align_of::<JsonObjectIter>(),
+        },
+    ),
+    (
+        "JsonParser",
+        Layout {
+            size: size_of::<JsonParser>(),
+            alignment: align_of::<JsonParser>(),
+        },
+    ),
+    (
+        "JsonParserClass",
+        Layout {
+            size: size_of::<JsonParserClass>(),
+            alignment: align_of::<JsonParserClass>(),
+        },
+    ),
+    (
+        "JsonParserError",
+        Layout {
+            size: size_of::<JsonParserError>(),
+            alignment: align_of::<JsonParserError>(),
+        },
+    ),
+    (
+        "JsonPathError",
+        Layout {
+            size: size_of::<JsonPathError>(),
+            alignment: align_of::<JsonPathError>(),
+        },
+    ),
+    (
+        "JsonReader",
+        Layout {
+            size: size_of::<JsonReader>(),
+            alignment: align_of::<JsonReader>(),
+        },
+    ),
+    (
+        "JsonReaderClass",
+        Layout {
+            size: size_of::<JsonReaderClass>(),
+            alignment: align_of::<JsonReaderClass>(),
+        },
+    ),
+    (
+        "JsonReaderError",
+        Layout {
+            size: size_of::<JsonReaderError>(),
+            alignment: align_of::<JsonReaderError>(),
+        },
+    ),
+    (
+        "JsonSerializableIface",
+        Layout {
+            size: size_of::<JsonSerializableIface>(),
+            alignment: align_of::<JsonSerializableIface>(),
+        },
+    ),
 ];
 
 const RUST_CONSTANTS: &[(&str, &str)] = &[
@@ -253,5 +332,3 @@ const RUST_CONSTANTS: &[(&str, &str)] = &[
     ("(gint) JSON_READER_ERROR_NO_VALUE", "5"),
     ("JSON_VERSION_S", "1.10.8"),
 ];
-
-
