@@ -12,7 +12,7 @@ macro_rules! skip_assert_initialized {
 }
 
 pub use auto::*;
-use json_sys as ffi;
+use json_glib_sys as ffi;
 
 mod auto;
 /* #[cfg(feature = "v1_2")] */

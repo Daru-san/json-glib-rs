@@ -29,7 +29,7 @@ rustdoc-args = ["--cfg", "docsrs", "--generate-link-to-definition"]
 all-features = true
 
 [lib]
-name = "json_sys"
+name = "json_glib_sys"
 
 [dependencies]
 gio-sys = "0.21.5"
