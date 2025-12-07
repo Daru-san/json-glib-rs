@@ -1,0 +1,51 @@
+[options]
+girs_directories = ["gtk-girs", "gir"]
+library = "Json"
+version = "1.0"
+min_cfg_version = "1.0"
+target_path = "."
+work_mode = "normal"
+use_gi_docgen = true
+generate_safety_asserts = true
+deprecate_by_min_version = true
+single_version_file = "."
+generate_builder = true
+trust_return_value_nullability = true
+
+generate = [
+    "Json.Array",
+    "Json.Node",
+    "Json.Object",
+    "Json.ArrayForeach",
+    "Json.Builder",
+    "Json.Generator",
+    "Json.NodeType",
+    "Json.ObjectForeach",
+    "Json.Parser",
+    "Json.ParserError",
+    "Json.Path",
+    "Json.PathError",
+    "Json.Reader",
+    "Json.ReaderError",
+    "Json.Serializable",
+    "Json.BoxedDeserializeFunc",
+    "Json.BoxedSerializeFunc",
+]
+manual = [
+    "GObject.Value",
+    "GLib.Error",
+    "GLib.String",
+    "Gio.OutputStream",
+    "Gio.Cancellable",
+    "Gio.InputStream",
+    "Gio.AsyncReadyCallback",
+    "Gio.AsyncResult",
+    "GObject.ParamSpec",
+    "GObject.Object",
+    "GLib.Variant",
+    "Json.ObjectIter",
+]
+
+[[object]]
+name = "Json.*"
+status = "generate"
